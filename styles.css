@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f8;
+  --paper: #ffffff;
+  --ink: #0f172a;
+  --muted: #334155;
+  --line: #e2e8f0;
+  --link: #0b1f3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1520;
+    --paper: #162232;
+    --ink: #e8eef5;
+    --muted: #94a3b8;
+    --line: #2c3c52;
+    --link: #d6e4f5;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--link);
+}
+
+header,
+main,
+footer {
+  width: min(42rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+header,
+footer {
+  padding: 1.25rem 0;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 0.75rem;
+}
+
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 1.75rem 0 0.4rem;
+}
+
+p,
+li {
+  font-size: 1rem;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-top: 1rem;
+}
+
+ul {
+  padding-left: 1.2rem;
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy — Gambling ROI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Privacy policy</h1>
+    <p>Gambling ROI. Effective December 4, 2026.</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="account-deletion.html">Delete an account</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Who we are</h2>
+    <p>Gambling ROI is made by Bill Machin / Machine Creations. This policy describes the iOS and Android app. Contact <a href="mailto:titlesmachine@gmail.com">titlesmachine@gmail.com</a>.</p>
+    <p>The app is a private ledger for sessions and related expenses. It does not take bets, accept wagers, predict outcomes, or promote gambling operators.</p>
+
+    <h2>What stays on the device</h2>
+    <p>A normal build keeps the ledger on the phone or tablet. The database is SQLite encrypted with ChaCha20. The encryption key is stored in the device secure storage. On Apple devices that storage is set so a new key is not copied into an iCloud keychain backup. On Android, app backup is turned off, and the key uses encrypted preferences.</p>
+    <p>The ledger can hold:</p>
+    <ul>
+      <li>Sessions, including an optional start time and end time, buy-in, return, notes, category, and location</li>
+      <li>Expenses, refunds, rewards, and transfers</li>
+      <li>Trips, budgets, categories, and locations, including names you have archived</li>
+      <li>Tax notes you type, such as a payer name, a gross amount, withholding, a review, and a diary note. There is no Social Security number field. Text that matches that shape is rejected and is not saved.</li>
+      <li>Receipt or document files you save into the ledger, limited to JPEG, PNG, WebP, or PDF, and to 5 MB. The current screens do not include a photo-library picker. Files created as sample data, on a debug or preview build, are stored the same way.</li>
+    </ul>
+    <p>Theme choice, the budget-notice switch, and whether the device lock is on are stored in ordinary app preferences on the device. They are not in the encrypted database.</p>
+    <p>Sample data, when a debug or preview build offers it, is stored only on that device and is not queued for cloud sync. Removing it deletes those sample rows and leaves records you saved.</p>
+
+    <h2>Optional account and cloud sync</h2>
+    <p>A build that was not given a Supabase address does not open a cloud client and does not send the ledger anywhere. The current store build is in that state unless the developer later supplies the address.</p>
+    <p>If a build is given a Supabase address and key, sign-in is still optional. You can ask for an email code. That email address and the code are sent to Supabase so the account can be created. The sign-in token is then stored in device secure storage. The connection uses HTTPS.</p>
+    <p>Cloud copy is a separate Premium feature. The app asks before an upload and shows how many sessions, expenses, and tax notes it counted. Sample rows are left out. The on-device database is not deleted by an upload.</p>
+    <p>In the current code, the only cloud write that is implemented is an expense save: an operation id, a guest id, a category id, the amount in cents, the date, and the description. Session upload, tax-note upload, download from the server, and the in-app “Delete cloud data” button do not finish. Those calls stop with an error and do not change the ledger on the device. The database scripts in this project turn on row-level security so one account cannot read another account’s rows. That protection applies when a Supabase project is actually connected. The device encryption key is not applied to fields sent to the server.</p>
+
+    <h2>Purchases</h2>
+    <p>A build without RevenueCat keys does not start the purchase client. Premium stays locked, and no purchase is recorded.</p>
+    <p>When keys are present, the app uses Apple or Google for the subscription and RevenueCat to read whether that subscription is active. RevenueCat receives the store purchase and an app user id. Until the app links a signed-in account, the local id it keeps is the word “anonymous”; RevenueCat can also assign its own anonymous id. The ledger is not sent with the purchase. The price shown is the price string from the store. Canceling is done in App Store or Google Play settings, not by a cancel button inside Gambling ROI. The app can cache the entitlement on the device, including a short offline grace period. Erasing the ledger does not cancel the subscription.</p>
+
+    <h2>Device lock</h2>
+    <p>The lock is off until you turn it on. It uses the device biometric or passcode through the operating system. The check stays on the device. The app does not receive a copy of your fingerprint or face, and it does not send that check to us. On iPhone, the system shows the Face ID purpose text before the first use.</p>
+
+    <h2>Backups and exports</h2>
+    <p>Nothing is backed up or exported until you ask.</p>
+    <ul>
+      <li>A backup file is encrypted with a key derived from the password you choose (PBKDF2-HMAC-SHA256 and AES-256-GCM). We do not have that password and cannot open the file if you lose it. The share sheet then lets you send the file to Files, iCloud Drive, Google Drive, email, or another app you pick. After you share it, that copy is outside the encrypted ledger.</li>
+      <li>A report or tax PDF, a report CSV, and the full ledger CSV are written to a temporary file so the share sheet can send them, then that temporary file is deleted. They are not password-protected. A shared copy is plain text or a PDF outside the ledger. The accountant PDF does not include attachment file bytes. It can list an attachment’s type and whether you marked it redacted.</li>
+      <li>The on-screen report export follows the dates you can see. A free account is limited to the last 90 days there. The full CSV from Settings includes every saved record and is not cut to 90 days.</li>
+    </ul>
+
+    <h2>What we do not do</h2>
+    <p>The app does not show ads. It does not sell personal information. It does not include an advertising SDK, a third-party analytics SDK, or a crash-reporting SDK. If the app hits an error, a local handler can redact a Social Security number shape, a long key, or a bearer token in the console line on the device. That line is not uploaded by this app.</p>
+
+    <h2>How long data stays</h2>
+    <p>Records stay on the device until you erase the ledger or delete those rows. Hiding a row from totals does not, by itself, wipe the encrypted file. Erase ledger on this device deletes the local rows, including receipt and attachment bytes. It does not call the network, does not cancel a subscription, and does not delete a cloud copy.</p>
+    <p>The server scripts are written to keep a soft-deleted cloud row for 30 days and then remove it, and to store an audit line with the table name, record id, and account id, not the note text or the file bytes. That server cleanup runs only if a Supabase project is connected. The in-app cloud delete button does not complete that deletion today.</p>
+
+    <h2>How to delete data</h2>
+    <p>On the device: Settings, then Erase ledger on this device. Confirm the prompt.</p>
+    <p>For a cloud account: use the steps on <a href="account-deletion.html">account deletion</a>. You can ask by email without reinstalling the app. Deleting data does not cancel an Apple or Google subscription.</p>
+
+    <h2>Children</h2>
+    <p>Gambling ROI is not directed to anyone under 18. Where the law sets a higher age for gambling, including 21 in some places, it is not directed to people under that age. The app does not check a date of birth. We do not knowingly collect personal information from children. If you believe a child has used the app, email us and we will delete the information we hold.</p>
+
+    <h2>Requests</h2>
+    <p>This policy is written for people in the United States. If a privacy law where you live gives you a right to access, correct, or delete personal information, including a request in the style of the GDPR or the CCPA, email <a href="mailto:titlesmachine@gmail.com">titlesmachine@gmail.com</a>. Say what you are asking for and the email you used if you signed in. We will reply and, where the law requires it, carry out the request. We do not sell personal information, and we do not share it for cross-context behavioral advertising.</p>
+
+    <h2>Security</h2>
+    <p>The on-device ledger is encrypted. Optional network calls use HTTPS. No method is perfect. A person who knows the device passcode can open the app. A backup or export you share is only as private as the place you send it.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new text will be posted on this page with a new effective date. The app will keep linking here.</p>
+
+    <h2>Contact</h2>
+    <p>Bill Machin / Machine Creations<br>
+    <a href="mailto:titlesmachine@gmail.com">titlesmachine@gmail.com</a></p>
+  </main>
+  <footer>
+    <p>Effective December 4, 2026.</p>
+  </footer>
+</body>
+</html>
