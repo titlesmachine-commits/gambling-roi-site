@@ -139,6 +139,7 @@ a.store { text-decoration: none; }
 }
 
 section { padding: 64px 0; }
+#features, #screens, #tutorials, #plans { scroll-margin-top: 80px; }
 .eyebrow {
   display: inline-block;
   font-size: 0.78rem;
