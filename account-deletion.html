@@ -26,19 +26,32 @@
     <div class="wrap">
     <h1>Delete your data</h1>
     <p class="meta">Gambling ROI, by Bill Machin / Machine Creations. You can use this page without reinstalling the app.</p>
+    <p>If the installed app does not show Delete account, including the current store version, email <a href="mailto:support@gamblingroiapp.com">support@gamblingroiapp.com</a> with the subject “Gambling ROI account deletion”. That email option works without updating the app.</p>
     <h2>Erase the ledger on this device</h2>
-    <p>Open Gambling ROI, go to Settings, and choose Erase ledger on this device. Confirm the prompt. That deletes sessions, expenses, trips, budgets, tax notes, and receipt or attachment bytes stored on that device. It does not use the network. It does not cancel an Apple or Google subscription. It does not delete a cloud copy, if you have one.</p>
+    <p>Open Gambling ROI, go to Settings, and choose Erase ledger on this device. Confirm the prompt. That deletes sessions, entries, expenses, refunds, rewards, transfers, trips, budgets, categories, locations, tax notes, and receipt or attachment bytes stored on that device. It does not use the network. It does not cancel an Apple or Google subscription. It does not delete a cloud copy or a sign-in account, if you have one.</p>
 
-    <h2>Delete a cloud account</h2>
-    <p>Most builds do not create a cloud account. If you never received an email sign-in code, there is no cloud account to delete.</p>
-    <p>If you did sign in, Settings can show “How to delete the cloud copy.” That control does not delete the cloud copy. The ledger on the device is left unchanged. Send the request by email.</p>
-    <p>Email <a href="mailto:support@gamblingroiapp.com">support@gamblingroiapp.com</a> with the subject “Gambling ROI account deletion”. We reply within 30 days. Include:</p>
+    <h2>Delete the cloud copy and keep the sign-in account</h2>
+    <p>If you signed in, open Settings and choose Delete cloud copy. Confirm the prompt. That deletes the synced cloud records and the private files in the <code>ledger-private</code> bucket. Records on the phone stay. Automatic sync turns off so the phone does not upload them again. The sign-in account and email address stay until you delete the account.</p>
+
+    <h2>Delete the sign-in account</h2>
+    <p>If you signed in, open Settings and choose Delete account. Confirm the prompt. This is available to any signed-in user, including after Premium expires. It permanently deletes:</p>
+    <ul>
+      <li>The cloud records for that account: sessions, entries, expenses, refunds, rewards, transfers, trips, budgets, categories, locations, tax documents, tax reviews, diary notes, receipts, and tax attachments</li>
+      <li>The private files stored for that account in <code>ledger-private</code></li>
+      <li>The sign-in account and the email address used to sign in</li>
+    </ul>
+    <p>Delete account does not remove RevenueCat billing records stored under an anonymous purchase id. Those records are not keyed by the Supabase account. Deleting the account also does not cancel the store subscription.</p>
+    <p>The ledger on the phone stays unless you erase it separately. Automatic sync turns off, and the phone is no longer tied to the deleted account, so those records are not uploaded again. If deletion does not finish, the app shows an error and you can try again.</p>
+    <p>Deleting the account does not cancel an App Store or Google Play subscription. Cancel the subscription in the store if you do not want it to renew.</p>
+
+    <h2>Email deletion if the app cannot do it</h2>
+    <p>Use email if you cannot open the app, or if the installed version does not show Delete account. The current store version does not include that button. Email <a href="mailto:support@gamblingroiapp.com">support@gamblingroiapp.com</a> with the subject “Gambling ROI account deletion”. We reply within 30 days. Include:</p>
     <ul>
       <li>The email address you used to sign in</li>
       <li>Whether you also erased the ledger on each device</li>
-      <li>Whether you want the sign-in account removed as well as the ledger rows</li>
+      <li>Whether you want the sign-in account removed as well as the cloud records</li>
     </ul>
-    <p>We reply within 30 days. In that reply we confirm that the cloud account data we hold for that email has been deleted. A subscription must still be canceled by you in App Store or Google Play settings. We cannot cancel it from this page.</p>
+    <p>In that reply we confirm that the cloud account data we hold for that email has been deleted. A subscription must still be canceled by you in App Store or Google Play settings. We cannot cancel it from this page.</p>
     </div>
   </main>
   <footer class="site-footer">
