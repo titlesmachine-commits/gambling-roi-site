@@ -123,7 +123,14 @@ p { margin: 0; }
 }
 .store small { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-2); font-weight: 700; }
 .store b { font: 800 1.05rem var(--head); }
+a.store { text-decoration: none; }
+.store.is-live {
+  background: var(--green);
+  border-color: var(--green);
+}
+.store.is-live:hover { background: #0d7d45; border-color: #0d7d45; }
 .soon-note { margin-top: 12px; color: #b8c9e6; font-size: 0.95rem; }
+.soon-note a { color: var(--green-2); }
 @media (min-width: 860px) {
   .hero { padding: 72px 0 88px; }
   .hero .wrap { grid-template-columns: 1.15fr 0.85fr; }
@@ -205,6 +212,24 @@ section { padding: 64px 0; }
 .gallery figcaption { margin-top: 10px; font-size: 0.95rem; }
 .gallery figcaption strong { display: block; }
 .note { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+
+.tutorials { display: grid; gap: 22px; margin-top: 28px; }
+.tutorial h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--navy);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (min-width: 760px) { .tutorials { grid-template-columns: 1fr 1fr; } }
 
 .plans { display: grid; gap: 16px; margin-top: 28px; }
 @media (min-width: 760px) { .plans { grid-template-columns: 1fr 1fr; } }
